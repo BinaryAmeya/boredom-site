@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BoreDOM.exe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Segoe UI,system-ui,sans-serif;
+background:linear-gradient(135deg,#0f0f0f,#1a1a1a);
+color:#fff;
+overflow-x:hidden;
+}
+.container{
+max-width:900px;
+margin:auto;
+padding:60px 20px;
+text-align:center;
+}
+.hidden{display:none}
+.card{
+background:rgba(255,255,255,0.06);
+border-radius:16px;
+padding:30px;
+margin:20px 0;
+animation:floatIn .6s ease-out;
+}
+h1{font-size:2.8rem}
+button{
+padding:14px 26px;
+border:none;
+border-radius:30px;
+background:#ff3b3b;
+color:#fff;
+cursor:pointer;
+margin:10px;
+font-size:1rem;
+}
+button:hover{background:#ff5a5a}
+.danger{animation:pulse 1.5s infinite}
+
+@keyframes floatIn{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.05)}
+100%{transform:scale(1)}
+}
+
+/* GHOST */
+#ghostOverlay{
+position:fixed;inset:0;
+background:rgba(0,0,0,.85);
+z-index:9998;
+}
+#ghost{
+position:fixed;
+top:50%;left:50%;
+transform:translate(-50%,-50%);
+font-size:120px;
+z-index:9999;
+animation:ghostFloat .6s ease-out;
+}
+@keyframes ghostFloat{
+from{opacity:0;transform:translate(-50%,-60%)}
+to{opacity:1;transform:translate(-50%,-50%)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home">
+<h1>BoreDOM.exe</h1>
+<p>A professionally engineered waste of time.</p>
+<div class="card">
+<p>Warning: This will not improve anything.</p>
+<button onclick="go('hub')">Enter</button>
+</div>
+</div>
+
+<!-- HUB -->
+<div id="hub" class="hidden">
+<h1>Control Panel</h1>
+<div class="card">
+<button onclick="go('jokes')">Jokes</button>
+<button onclick="go('chaos')">Chaos</button>
+<button onclick="go('chat')">Fake Chat</button>
+<button onclick="go('roast')">Roast</button>
+<button onclick="go('challenge')">Challenge</button>
+</div>
+</div>
+
+<!-- JOKES -->
+<div id="jokes" class="hidden">
+<h1>Jokes</h1>
+<div class="card">
+<p id="joke">Click.</p>
+<button onclick="newJoke()">New Joke</button>
+</div>
+<button onclick="go('hub')">Back</button>
+</div>
+
+<!-- CHAOS -->
+<div id="chaos" class="hidden">
+<h1>Chaos Mode</h1>
+<div class="card">
+<p>Bad idea.</p>
+<button class="danger" onclick="chaos()">DO NOT CLICK</button>
+</div>
+<button onclick="go('hub')">Escape</button>
+</div>
+
+<!-- CHAT -->
+<div id="chat" class="hidden">
+<h1>Fake Chat</h1>
+<div class="card" id="chatBox">
+<p><b>AI:</b> Hi.</p>
+</div>
+<button onclick="reply()">Reply</button>
+<button onclick="go('hub')">Exit</button>
+</div>
+
+<!-- ROAST -->
+<div id="roast" class="hidden">
+<h1>Roast Generator</h1>
+<div class="card">
+<p id="roastText">Ready?</p>
+<button onclick="roastMe()">Roast Me</button>
+</div>
+<button onclick="go('hub')">Back</button>
+</div>
+
+<!-- CHALLENGE -->
+<div id="challenge" class="hidden">
+<h1>Challenge</h1>
+<div class="card">
+<p>Stand up. Sit down. Done.</p>
+<p>You beat 91% of people*</p>
+<small>*fake</small>
+</div>
+<button onclick="go('hub')">Finish</button>
+</div>
+
+<!-- RELIEF -->
+<div id="relief" class="hidden">
+<h1>Relax.</h1>
+<div class="card">
+<p>The ghost was fake.</p>
+<p>Your boredom is not.</p>
+</div>
+<button onclick="go('hub')">Continue</button>
+</div>
+
+</div>
+
+<script>
+let shownGhost=false;
+
+/* NAV */
+function go(id){
+document.querySelectorAll('.container > div').forEach(d=>d.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+if(!shownGhost) setTimeout(spawnGhost,4000);
+}
+
+/* JOKES */
+const jokes=[
+"You are still clicking.",
+"This joke resigned.",
+"Low expectations met.",
+"This site is trying.",
+"You came back again."
+];
+function newJoke(){
+joke.innerText=jokes[Math.floor(Math.random()*jokes.length)];
+}
+
+/* CHAOS */
+function chaos(){
+const a=[
+()=>alert("Nothing happened."),
+()=>document.body.style.background="#300",
+()=>alert("That was it."),
+()=>document.body.innerHTML+="<p>You broke it.</p>"
+];
+a[Math.floor(Math.random()*a.length)]();
+}
+
+/* CHAT */
+const replies=[
+"Why are you typing?",
+"This is pointless.",
+"I am bored too.",
+"Let’s stop.",
+"No thoughts here."
+];
+function reply(){
+let p=document.createElement("p");
+p.innerHTML="<b>AI:</b> "+replies[Math.floor(Math.random()*replies.length)];
+chatBox.appendChild(p);
+}
+
+/* ROAST */
+const roasts=[
+"You click like it matters.",
+"This is your personality now.",
+"Consistency achieved.",
+"Bold expectations.",
+"You returned."
+];
+function roastMe(){
+roastText.innerText=roasts[Math.floor(Math.random()*roasts.length)];
+}
+
+/* GHOST */
+function spawnGhost(){
+if(shownGhost) return;
+shownGhost=true;
+let o=document.createElement("div");
+o.id="ghostOverlay";
+let g=document.createElement("div");
+g.id="ghost";
+g.innerText="👻";
+document.body.append(o,g);
+setTimeout(()=>{
+o.remove();g.remove();
+go('relief');
+},1200);
+}
+
+/* SWIPE */
+let sx=0;
+document.addEventListener("touchstart",e=>sx=e.touches[0].clientX);
+document.addEventListener("touchend",e=>{
+let ex=e.changedTouches[0].clientX;
+if(sx-ex>80) go('hub');
+});
+</script>
+
+</body>
+</html>
